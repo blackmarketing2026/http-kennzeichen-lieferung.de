@@ -1,5 +1,6 @@
 import { ensureCheckoutSchema, isDatabaseConfigured, query } from '@/lib/db';
 import { validGermanState, validHolidayRegion } from '@/lib/delivery-promise';
+import { sanitizeJourney } from '@/lib/shop-journey';
 
 export const runtime = 'nodejs';
 
@@ -16,10 +17,11 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Ungültige Lieferregion.' }, { status: 400 });
   }
   await ensureCheckoutSchema();
+  const journey = sanitizeJourney(data.shopJourney);
   const updated = await query(
-    `UPDATE orders SET delivery_state = ?, delivery_holiday_region = ?
+    `UPDATE orders SET delivery_state = ?, delivery_holiday_region = ?, shop_journey = ?
      WHERE cart_id = ? AND stripe_payment_intent_id = ? AND status = 'payment_pending'`,
-    [data.deliveryState, data.region, data.cartId, data.paymentIntentId],
+    [data.deliveryState, data.region, journey ? JSON.stringify(journey) : null, data.cartId, data.paymentIntentId],
   );
   if (!updated.affectedRows) return Response.json({ error: 'Bestellung nicht gefunden.' }, { status: 404 });
   return Response.json({ ok: true });

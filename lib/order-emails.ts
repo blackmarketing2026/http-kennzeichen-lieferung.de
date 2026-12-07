@@ -8,6 +8,7 @@ import { logEvent } from '@/lib/logger';
 import { DELIVERY_EXPLANATION, DELIVERY_PROMISE_TEXT } from '@/lib/delivery-promise';
 import { CAMPAIGN_KEYS, type Attribution } from '@/lib/attribution';
 import { EVB_PARTNER_URL } from '@/lib/config';
+import { sanitizeJourney } from '@/lib/shop-journey';
 import { ADDONS, parseStoredAddons } from '@/config/addons';
 import {
   formatPrice,
@@ -30,6 +31,8 @@ export type OrderEmailOrder = {
   customer_email: string | null;
   delivery_promise_text?: string | null;
   delivery_deadline_date?: string | Date | null;
+  shop_journey?: unknown;
+  paid_at_utc?: string | Date | null;
 };
 
 function plateLabel(order: OrderEmailOrder) {
@@ -173,6 +176,27 @@ export const ORDER_NOTIFICATION_EMAIL =
   process.env.ORDER_NOTIFICATION_EMAIL ||
   'kennzeichenbestellung@function-concept.de';
 
+function renderShopJourney(order: OrderEmailOrder) {
+  const journey = sanitizeJourney(order.shop_journey);
+  if (!journey) return '<hr><p><strong>Marketing &amp; Besuchsverlauf</strong></p><p>Keine auswertbaren Besuchsdaten (z. B. keine Einwilligung).</p>';
+  const fmt = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', dateStyle: 'short', timeStyle: 'medium' });
+  const row = (label: string, value: string) => `<tr><td style="padding:4px 12px 4px 0;color:#667784">${escapeHtml(label)}</td><td>${escapeHtml(value)}</td></tr>`;
+  const source = (touch: typeof journey.first) => `${touch.source} · ${touch.medium || '–'}${touch.campaign ? ` · ${touch.campaign}` : ''}${touch.referrer ? ` · ${touch.referrer}` : ''}`;
+  const duration = Math.max(0, Math.round((journey.endedAt - journey.startedAt) / 1000));
+  const paidAt = order.paid_at_utc instanceof Date ? order.paid_at_utc : order.paid_at_utc ? new Date(order.paid_at_utc.replace(' ', 'T') + (/Z$|[+-]\d\d:\d\d$/.test(order.paid_at_utc) ? '' : 'Z')) : null;
+  const paidTime = paidAt && Number.isFinite(paidAt.getTime()) ? `${escapeHtml(fmt.format(paidAt))} – ` : '';
+  const label = (path: string) => path === '/checkout/lieferadresse-bestaetigt' ? 'Lieferadresse bestätigt' : path === '/checkout/zahlung-gestartet' ? 'Zahlung gestartet' : path;
+  return `<hr><h2>Marketing &amp; Besuchsverlauf</h2><table role="presentation" style="font-size:14px">
+    ${row('Erste Quelle (First Touch)', source(journey.first))}
+    ${row('Erste Einstiegsseite', journey.first.path)}
+    ${row('Letzte Quelle (Last Touch)', source(journey.last))}
+    ${row('Letzte Einstiegsseite', journey.last.path)}
+    ${row('Endgerät', journey.device)}
+    ${row('Dauer des letzten Besuchs bis Zahlungsstart', `${Math.floor(duration / 60)} Min. ${duration % 60} Sek.`)}
+    ${row('Erfasste Schritte (max. 50)', String(journey.steps.length))}
+    </table><h3>Chronologischer Verlauf</h3><ol>${journey.steps.map(step => `<li>${escapeHtml(fmt.format(step.at))} – ${escapeHtml(label(step.path))}</li>`).join('')}<li>${paidTime}Zahlung bestätigt – Bestellung abgeschlossen</li></ol>`;
+}
+
 export async function sendShopOrderNotificationEmail(
   order: OrderEmailOrder,
   invoiceNumber: string,
@@ -193,6 +217,7 @@ export async function sendShopOrderNotificationEmail(
       <p>Kennzeichennummer: <strong>${order.plate}</strong></p>
       <p>${plateLabel(order)} · ${formatPrice(order.total_cents / 100)} · ${order.customer_email ?? '–'}</p>
       <p>Die Stripe-Rechnung <strong>${invoiceNumber}</strong> ist als PDF angehängt.</p>
+      ${renderShopJourney(order)}
     `,
   });
 

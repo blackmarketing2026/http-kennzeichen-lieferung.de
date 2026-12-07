@@ -14,6 +14,7 @@ import {
 } from '@/lib/cookie-consent';
 
 const OPTIONAL_SERVICES: { key: OptionalService; name: string; purpose: string }[] = [
+  { key: 'shopJourney', name: 'Shop-Besuchsanalyse', purpose: 'Herkunft und besuchte Shop-Seiten zur internen Auswertung deiner Bestellung' },
   { key: 'googleTagManager', name: 'Google Tag Manager', purpose: 'Verwaltet Google Analytics und Microsoft Clarity' },
   { key: 'googleAnalytics', name: 'Google Analytics', purpose: 'Reichweitenmessung und Verbesserung der Website (über Google Tag Manager)' },
   { key: 'microsoftClarity', name: 'Microsoft Clarity', purpose: 'Auswertung der Nutzung und Bedienbarkeit (über Google Tag Manager)' },

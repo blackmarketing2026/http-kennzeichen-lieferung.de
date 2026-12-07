@@ -10,7 +10,7 @@ describe('cookie preferences', () => {
   const now = 1_800_000_000_000;
 
   it('starts with all optional functions off', () => {
-    expect(Object.values(NO_OPTIONAL_ALLOWED)).toEqual([false, false, false, false]);
+    expect(Object.values(NO_OPTIONAL_ALLOWED)).toEqual([false, false, false, false, false]);
   });
 
   it('stores and restores the selected functions', () => {

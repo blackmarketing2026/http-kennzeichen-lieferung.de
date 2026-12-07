@@ -163,6 +163,7 @@ async function sendOrderConfirmationAndInvoice(stripe: Stripe, paymentIntent: St
   // here must not throw: Stripe would retry, but the customer invoice is already marked as sent.
   try {
     await sendShopOrderNotificationEmail(order, invoice.number!, pdf, origin);
+    await query('UPDATE orders SET shop_journey = NULL WHERE id = ?', [orderId]);
   } catch (error) {
     logEvent('error', 'Shop-Benachrichtigung zur neuen Bestellung fehlgeschlagen', { orderId, error: error instanceof Error ? error.message : 'unbekannt' });
   }

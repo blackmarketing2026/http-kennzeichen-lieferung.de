@@ -85,6 +85,7 @@ const SCHEMA_STATEMENTS = [
     stripe_invoice_id VARCHAR(191) UNIQUE,
     stripe_invoice_claimed_at DATETIME NULL,
     invoice_sent_at DATETIME NULL,
+    shop_journey JSON NULL,
     manufacturer_external_id VARCHAR(191) UNIQUE,
     manufacturer_order_id BIGINT,
     manufacturer_delivery_ids JSON,
@@ -233,6 +234,7 @@ const SCHEMA_MIGRATIONS = [
   `ALTER TABLE orders ADD COLUMN reminder_due_at DATETIME NULL`,
   `ALTER TABLE orders ADD COLUMN reminder_claimed_at DATETIME NULL`,
   `ALTER TABLE orders ADD COLUMN reminder_sent_at DATETIME NULL`,
+  `ALTER TABLE orders ADD COLUMN shop_journey JSON NULL`,
 ];
 
 const IGNORABLE_MIGRATION_ERROR_CODES = new Set([
@@ -279,7 +281,7 @@ export async function ensureCheckoutSchema() {
               shipping_origin_state, shipping_origin_holiday_region, delivery_holiday_region,
               address_notification_sent_at, reminder_email, reminder_first_name,
               reminder_city, reminder_consent_at, reminder_due_at,
-              reminder_claimed_at, reminder_sent_at, updated_at FROM orders LIMIT 0`,
+              reminder_claimed_at, reminder_sent_at, shop_journey, updated_at FROM orders LIMIT 0`,
     );
   } catch (error) {
     const code = describeDatabaseError(error);

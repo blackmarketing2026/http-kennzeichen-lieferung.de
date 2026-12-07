@@ -59,6 +59,7 @@ export async function GET(request: Request) {
     return Response.json({ error: 'Checkout nicht konfiguriert.' }, { status: 503 });
   }
   await ensureCheckoutSchema();
+  await query(`UPDATE orders SET shop_journey = NULL WHERE shop_journey IS NOT NULL AND updated_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 30 DAY)`);
   await query(
     `UPDATE orders SET reminder_email = NULL, reminder_first_name = NULL,
        reminder_city = NULL, reminder_consent_at = NULL, reminder_due_at = NULL

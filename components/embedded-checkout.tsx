@@ -45,6 +45,7 @@ import type { CheckoutExtras, CheckoutPricing } from '@/lib/checkout-pricing';
 import { type OfferProfile } from '@/lib/pricing';
 import { getCheckoutPricing } from '@/lib/checkout-pricing';
 import { readAttribution } from '@/lib/attribution';
+import { captureJourney } from '@/lib/shop-journey';
 import { trackKennzeichenGtmEvent } from '@/lib/kennzeichen-gtm-events';
 import { trackMetaCheckout } from '@/lib/meta-pixel';
 import type { PurchaseEvent } from '@/lib/purchase-event';
@@ -251,7 +252,7 @@ function PaymentForm({
     try {
       const saved = await fetch('/api/checkout-delivery-region', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cartId: getCartId(), paymentIntentId, deliveryState, region }),
+        body: JSON.stringify({ cartId: getCartId(), paymentIntentId, deliveryState, region, shopJourney: captureJourney('/checkout/zahlung-gestartet') }),
       });
       if (!saved.ok) throw new Error('Die Lieferregion konnte nicht gespeichert werden. Bitte versuche es erneut.');
     } catch (cause) {
@@ -715,6 +716,7 @@ export function EmbeddedCheckout({
       },
     });
     setCheckoutStep('payment');
+    captureJourney('/checkout/lieferadresse-bestaetigt');
     trackMetaCheckout('AddShippingInfo');
     if (returnPath?.startsWith('/kennzeichen-bestellen')) trackKennzeichenGtmEvent('kennzeichen_adresse');
     window.scrollTo({ top: 0, behavior: 'smooth' });

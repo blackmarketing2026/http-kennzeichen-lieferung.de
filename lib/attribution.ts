@@ -1,3 +1,5 @@
+import { captureJourney, readJourney } from './shop-journey';
+
 /** Campaign parameters we forward from the landing page URL to the checkout notification. */
 export const CAMPAIGN_KEYS = [
   'utm_source',
@@ -10,7 +12,6 @@ export const CAMPAIGN_KEYS = [
 ] as const;
 
 const ATTRIBUTION_KEYS = [...CAMPAIGN_KEYS, 'referrer', 'landing_page'] as const;
-const STORAGE_KEY = 'kl_attribution';
 const MAX_VALUE_LENGTH = 200;
 
 export type Attribution = Partial<
@@ -31,45 +32,12 @@ export function sanitizeAttribution(value: unknown): Attribution {
   return result;
 }
 
-/**
- * Remembers the first landing page of the browser session. A later visit with fresh campaign
- * parameters (new ad click) replaces it. Session-only storage, nothing survives the tab.
- */
+/** Captures the current page only after shop analytics consent. */
 export function captureAttribution() {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const campaign: Attribution = {};
-    for (const key of CAMPAIGN_KEYS) {
-      const value = params.get(key);
-      if (value) campaign[key] = value;
-    }
-    const hasCampaign = Object.keys(campaign).length > 0;
-    if (!hasCampaign && window.sessionStorage.getItem(STORAGE_KEY)) return;
-
-    let referrer = '';
-    try {
-      if (
-        document.referrer &&
-        new URL(document.referrer).host !== window.location.host
-      )
-        referrer = document.referrer;
-    } catch {}
-
-    const attribution = sanitizeAttribution({
-      ...campaign,
-      referrer,
-      landing_page: window.location.pathname,
-    });
-    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(attribution));
-  } catch {}
+  captureJourney();
 }
 
 export function readAttribution(): Attribution {
-  try {
-    return sanitizeAttribution(
-      JSON.parse(window.sessionStorage.getItem(STORAGE_KEY) ?? '{}'),
-    );
-  } catch {
-    return {};
-  }
+  const touch = readJourney()?.last;
+  return touch ? { utm_source: touch.source, utm_medium: touch.medium, utm_campaign: touch.campaign, referrer: touch.referrer, landing_page: touch.path } : {};
 }

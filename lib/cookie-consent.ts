@@ -1,12 +1,12 @@
 export const CONSENT_STORAGE_KEY = 'kl_cookie_consent_v2';
 // Increment before any currently inactive tracking service is technically activated.
 // Previous choices must not silently authorize a new integration.
-export const CONSENT_VERSION = 5;
+export const CONSENT_VERSION = 6;
 /** Dispatched on window with the saved OptionalPreferences as `detail` whenever the visitor saves a choice. */
 export const CONSENT_CHANGED_EVENT = 'cookie-consent-changed';
 const CONSENT_LIFETIME_MS = 180 * 24 * 60 * 60 * 1000;
 
-export type OptionalService = 'googleAnalytics' | 'microsoftClarity' | 'metaPixel' | 'googleTagManager';
+export type OptionalService = 'googleAnalytics' | 'microsoftClarity' | 'metaPixel' | 'googleTagManager' | 'shopJourney';
 export type OptionalPreferences = Record<OptionalService, boolean>;
 export type ConsentRecord = {
   version: number;
@@ -20,6 +20,7 @@ export const NO_OPTIONAL_ALLOWED: OptionalPreferences = {
   microsoftClarity: false,
   metaPixel: false,
   googleTagManager: false,
+  shopJourney: false,
 };
 
 export const ALL_OPTIONAL_ALLOWED: OptionalPreferences = {
@@ -27,6 +28,7 @@ export const ALL_OPTIONAL_ALLOWED: OptionalPreferences = {
   microsoftClarity: true,
   metaPixel: true,
   googleTagManager: true,
+  shopJourney: true,
 };
 
 export function createConsentRecord(optional: OptionalPreferences, now = Date.now()): ConsentRecord {
