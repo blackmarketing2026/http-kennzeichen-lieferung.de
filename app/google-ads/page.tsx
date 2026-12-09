@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { ArrowRight, Check, ChevronDown, CreditCard, PackageCheck, ShieldCheck, Truck } from 'lucide-react';
+import { DhlPickupPromo } from '@/components/dhl-pickup-promo';
+import { KlarnaPromo } from '@/components/klarna-promo';
+import { ProductionPromo } from '@/components/production-promo';
 import { PaymentLogos } from '@/components/payment-logos';
 import { SeoProductConfigurator } from '@/components/seo-product-configurator';
 import { formatPrice, PRODUCTS, SHIPPING_CENTS } from '@/config/products';
@@ -39,14 +42,14 @@ function variantHref(searchParams: SearchParams, type: 'auto' | 'elektro') {
 
 const benefits = [
   { icon: ShieldCheck, title: 'Für die Zulassungsstelle', detail: 'Geprägte Schilder nach DIN 74069' },
-  { icon: Truck, title: 'DHL-Versand mit Tracking', detail: 'Lieferung in 1–4 Werktagen innerhalb Deutschlands' },
-  { icon: CreditCard, title: 'Sicher online bezahlen', detail: 'Bestellung ohne Kundenkonto' },
+  { icon: Truck, title: 'DHL holt dreimal täglich ab', detail: 'Morgens, mittags und nachmittags an Werktagen' },
+  { icon: CreditCard, title: 'Mit Klarna bezahlen', detail: 'Im Checkout als Zahlungsart auswählen' },
 ];
 
 const orderSteps = [
   { title: 'Kombination eingeben', detail: 'Übernimm Ortskürzel, Buchstaben und Zahlen aus deiner Reservierung oder Zuteilung.' },
   { title: 'Vorschau und Preis prüfen', detail: 'Wähle ein oder zwei Schilder sowie Standard- oder Carbon-Optik. Du siehst den Gesamtpreis inklusive Versand.' },
-  { title: 'Prägen und liefern lassen', detail: 'Nach deiner Zahlung prägen und verpacken wir deine Schilder. Den Versandstatus erhältst du per E-Mail.' },
+  { title: 'Prägen und liefern lassen', detail: 'Wir prägen und verpacken deine Schilder direkt nach deiner Bestellung. Sobald DHL dein Paket übernommen hat, kannst du den Versandstatus verfolgen.' },
 ];
 
 const ctaClass = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-700 px-5 py-3 font-bold !text-white hover:bg-blue-800';
@@ -65,6 +68,9 @@ export default async function GoogleAdsPage({ searchParams }: { searchParams: Pr
     { question: 'Welche Kombination muss ich eingeben?', answer: isElectric
       ? 'Verwende deine reservierte oder zugeteilte Kombination. Gib nur Ortskürzel, Buchstaben und Zahlen ein. Das E erscheint automatisch am Ende.'
       : 'Verwende die Kombination aus deiner Reservierung oder Zuteilung. Die Reservierung selbst erledigst du bei deiner Zulassungsstelle.' },
+    { question: 'Wie schnell werden meine Schilder geprägt?', answer: 'Innerhalb von 10 Minuten nach deiner Bestellung prägen und verpacken wir deine Kennzeichen für die nächste DHL-Abholung.' },
+    { question: 'Wann holt DHL meine Bestellung ab?', answer: 'DHL holt an Werktagen morgens, mittags und nachmittags ab. Nach der Übergabe kannst du den Versandstatus über die Sendungsverfolgung prüfen.' },
+    { question: 'Kann ich mit Klarna bezahlen?', answer: 'Ja. Wähle im Checkout Klarna aus. Dort siehst du die verfügbaren Zahlungsoptionen für deine Bestellung.' },
     { question: 'Wann kommen meine Schilder an?', answer: 'Die Lieferung innerhalb Deutschlands dauert 1–4 Werktage nach Bestellung und erfolgreicher Zahlung. Sobald das Paket unterwegs ist, bekommst du die Sendungsverfolgung per E-Mail.' },
     { question: 'Kann ich ein einzelnes Schild bestellen?', answer: 'Ja. Im Konfigurator wählst du ein oder zwei Schilder mit derselben Kombination sowie die gewünschte Oberfläche.' },
     { question: 'Wo bekomme ich die amtlichen Plaketten?', answer: 'Die amtlichen Plaketten erhältst du bei der Zulassungsstelle. Die Schilder kommen geprägt und bereit für die Siegelung zu dir.' },
@@ -105,7 +111,8 @@ export default async function GoogleAdsPage({ searchParams }: { searchParams: Pr
             <a href="#konfigurator" className={ctaClass}>Kennzeichen konfigurieren <ArrowRight size={19} aria-hidden="true" /></a>
             <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-700">
               <span className="inline-flex items-center gap-1"><Check size={16} aria-hidden="true" /> Live-Vorschau</span>
-              <span className="inline-flex items-center gap-1"><Check size={16} aria-hidden="true" /> Gesamtpreis vor Zahlung</span>
+              <span className="inline-flex items-center gap-1"><Check size={16} aria-hidden="true" /> In 10 Minuten versandfertig</span>
+              <span className="inline-flex items-center gap-1"><Check size={16} aria-hidden="true" /> DHL-Abholung 3× werktags</span>
             </div>
             <Image src={product.image} alt={product.imageAlt} width={1536} height={1024} sizes="(max-width: 1023px) 90vw, 48vw" className="mt-7 hidden aspect-[2/1] w-full rounded-xl object-cover lg:block" />
           </div>
@@ -145,6 +152,10 @@ export default async function GoogleAdsPage({ searchParams }: { searchParams: Pr
           })}
         </div>
       </section>
+
+      <ProductionPromo />
+      <DhlPickupPromo />
+      <KlarnaPromo />
 
       <section aria-labelledby="lieferung" className="bg-slate-100">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-18">
