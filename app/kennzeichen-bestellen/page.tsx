@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { KennzeichenLandingPage } from './kennzeichen-landing-page';
-import { CARBON_SURCHARGE, formatPrice, PRODUCTS, SHIPPING_CENTS } from '@/config/products';
+import { formatPrice, PRODUCTS, SHIPPING_CENTS } from '@/config/products';
 import { absoluteUrl, breadcrumbJsonLd, safeJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Autokennzeichen bestellen | Kennzeichen prägen lassen',
   description:
-    `Autokennzeichen ab ${formatPrice(PRODUCTS.standard.prices[1])} pro Schild, Carbon-Optik ab ${formatPrice(PRODUCTS.standard.prices[1] + CARBON_SURCHARGE)}. Alle Preise inkl. 19 % MwSt., zzgl. ${formatPrice(SHIPPING_CENTS / 100)} Versand pro Bestellung.`,
+    `Autokennzeichen ab ${formatPrice(PRODUCTS.standard.prices[1])} pro Schild inkl. MwSt., zzgl. ${formatPrice(SHIPPING_CENTS / 100)} Versand. Anzahl wählen und Gesamtpreis vor der Zahlung prüfen.`,
   alternates: { canonical: absoluteUrl('/kennzeichen-bestellen') },
 };
 

@@ -27,7 +27,7 @@ export type SeoProduct = {
 export const SEO_PRODUCTS: Record<string, SeoProduct> = {
   'fahrradtraeger-kennzeichen': {
     slug: 'fahrradtraeger-kennzeichen', title: 'Fahrradträger-Kennzeichen bestellen | Wiederholungskennzeichen',
-    description: 'Wiederholungskennzeichen für den Fahrradträger zusammen mit deinem Autoschild bestellen. Gleiche Kombination, Preis und Versand vor dem Bezahlen prüfen.',
+    description: 'Fahrradträger-Kennzeichen zusammen mit zwei Autoschildern bestellen. Gleiche Kombination wählen und Gesamtpreis vor der Zahlung prüfen.',
     h1: 'Fahrradträger-Kennzeichen bestellen', eyebrow: 'DAS DRITTE SCHILD',
     intro: 'Wenn der Fahrradträger das hintere Kennzeichen verdeckt, brauchst du ein Schild mit derselben Kombination am Träger. Bei uns fügst du es zu einer Bestellung mit zwei regulären Kennzeichen hinzu.',
     detailTitle: 'Gleiche Kombination, eigener Platz am Träger',
@@ -43,7 +43,7 @@ export const SEO_PRODUCTS: Record<string, SeoProduct> = {
   },
   anhaengerkennzeichen: {
     slug: 'anhaengerkennzeichen', title: 'Anhängerkennzeichen bestellen | Kennzeichen für Anhänger',
-    description: 'Kennzeichen für deinen Anhänger mit zugeteilter Kombination bestellen. 520 × 110 mm, Anzahl und Versandkosten direkt prüfen.',
+    description: 'Anhängerkennzeichen mit bestätigter Kombination bestellen. Format 520 × 110 mm, Anzahl und Gesamtpreis prüfen – jetzt konfigurieren.',
     h1: 'Anhängerkennzeichen online bestellen', eyebrow: 'FÜR DEINEN ANHÄNGER',
     intro: 'Für einen Anhänger mit eigener Kennzeichenkombination kannst du hier ein geprägtes Schild bestellen. Du gibst die zugeteilte Kombination ein und wählst die benötigte Anzahl.',
     detailTitle: 'Vor der Bestellung die Kombination prüfen',
@@ -59,7 +59,7 @@ export const SEO_PRODUCTS: Record<string, SeoProduct> = {
   },
   'e-kennzeichen': {
     slug: 'e-kennzeichen', title: 'E-Kennzeichen bestellen | Schild für Elektrofahrzeuge',
-    description: `E-Kennzeichen mit E-Zusatz prägen lassen. Kombination, Menge, Preis und ${formatPrice(SHIPPING_CENTS / 100)} DHL-Versand im Konfigurator prüfen.`,
+    description: 'E-Kennzeichen mit bestätigter Kombination bestellen. E-Zusatz, Menge und Gesamtpreis inkl. Versand prüfen – jetzt konfigurieren.',
     h1: 'E-Kennzeichen für dein Elektrofahrzeug', eyebrow: 'MIT E AM ENDE',
     intro: 'Ist deinem Fahrzeug ein E-Kennzeichen zugeteilt, prägen wir die passende Kombination mit E-Zusatz auf ein einzeiliges Schild. Die behördliche Berechtigung oder Zuteilung prüft der Shop nicht.',
     detailTitle: 'Der E-Zusatz gehört zur zugeteilten Kombination',
@@ -75,7 +75,7 @@ export const SEO_PRODUCTS: Record<string, SeoProduct> = {
   },
   'h-kennzeichen': {
     slug: 'h-kennzeichen', title: 'H-Kennzeichen bestellen | Oldtimer-Schild prägen lassen',
-    description: 'H-Kennzeichen mit zugeteilter Kombination konfigurieren. Ein oder zwei Schilder, Preis und Versand vor dem Checkout sehen.',
+    description: 'H-Kennzeichen mit bestätigter Kombination bestellen. Ein oder zwei Schilder wählen und den Gesamtpreis vor der Zahlung prüfen.',
     h1: 'H-Kennzeichen für deinen Oldtimer', eyebrow: 'MIT H-ZUSATZ',
     intro: 'Für einen Oldtimer mit zugeteiltem H-Kennzeichen bestellst du hier die geprägten Schilder. Das H wird hinter der Erkennungsnummer dargestellt; die Oldtimer-Einstufung selbst erfolgt nicht im Shop.',
     detailTitle: 'Erst die Zuteilung, dann das passende Schild',
@@ -91,7 +91,7 @@ export const SEO_PRODUCTS: Record<string, SeoProduct> = {
   },
   saisonkennzeichen: {
     slug: 'saisonkennzeichen', title: 'Saisonkennzeichen bestellen | Zeitraum und Schild konfigurieren',
-    description: 'Saisonkennzeichen mit zugeteiltem Betriebszeitraum konfigurieren. Monate, Anzahl, Preis und Versand vor dem Bezahlen prüfen.',
+    description: 'Saisonkennzeichen mit zugeteiltem Zeitraum bestellen. Monate und Anzahl wählen, Gesamtpreis vor der Zahlung prüfen – jetzt konfigurieren.',
     h1: 'Saisonkennzeichen passend zu deinem Zeitraum', eyebrow: 'MONATE DIREKT WÄHLEN',
     intro: 'Du hast eine Saisonkombination zugeteilt bekommen? Gib Ortskürzel, Buchstaben, Zahlen und den festgelegten Betriebszeitraum ein. Die Monatsangabe erscheint direkt in der Vorschau.',
     detailTitle: 'Der Zeitraum muss zu deinen Fahrzeugpapieren passen',
@@ -107,7 +107,7 @@ export const SEO_PRODUCTS: Record<string, SeoProduct> = {
   },
   'carbon-kennzeichen': {
     slug: 'carbon-kennzeichen', title: 'Carbon-Kennzeichen bestellen | Carbon-Optik konfigurieren',
-    description: 'Kennzeichen mit Carbon-Optik bestellen. Aufpreis pro Schild, Anzahl und Versand werden im Konfigurator aus Shopdaten berechnet.',
+    description: 'Kennzeichen in Carbon-Optik bestellen. Schildart und Anzahl wählen und den Gesamtpreis inklusive Versand vor der Zahlung prüfen.',
     h1: 'Kennzeichen mit Carbon-Optik', eyebrow: 'DIE BESONDERE OBERFLÄCHE',
     intro: 'Du möchtest statt der Standardausführung eine Carbon-Optik? Wähle die passende Kennzeichenart und prüfe den Aufpreis direkt im Konfigurator. Die Optik ersetzt keine amtliche Zuteilung.',
     detailTitle: 'Oberfläche wählen, Kombination beibehalten',

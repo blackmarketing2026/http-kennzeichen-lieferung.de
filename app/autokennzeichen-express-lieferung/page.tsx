@@ -11,7 +11,7 @@ const path = '/autokennzeichen-express-lieferung';
 
 export const metadata: Metadata = {
   title: 'Autokennzeichen Express-Lieferung: Preis und Versand',
-  description: `Autokennzeichen online bestellen: Bearbeitung, DHL-Standardversand und Liefergarantie. Lieferfrist und Gesamtpreis vor dem Kauf prüfen. Ab ${formatPrice(PRODUCTS.standard.prices[1])} zzgl. ${formatPrice(SHIPPING_CENTS / 100)} Versand.`,
+  description: `Autokennzeichen ab ${formatPrice(PRODUCTS.standard.prices[1])} pro Schild inkl. MwSt., zzgl. ${formatPrice(SHIPPING_CENTS / 100)} Versand. DHL-Standardversand und Lieferfrist prüfen – jetzt konfigurieren.`,
   alternates: { canonical: absoluteUrl(path) },
 };
 

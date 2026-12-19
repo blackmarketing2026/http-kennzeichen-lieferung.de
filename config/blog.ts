@@ -3590,7 +3590,7 @@ export const blogArticles: BlogArticle[] = [
 {
   "slug": "carbon-3d-kennzeichen-unterschied",
   "title": "Carbon-Optik oder 3D-Kennzeichen? Die Unterschiede erklärt",
-  "description": "Oberfläche und Material sind zwei verschiedene Entscheidungen. So erkennst du, welche Kennzeichenausführung du tatsächlich bestellst.",
+  "description": "Carbon-Optik und 3D-Kennzeichen unterscheiden sich in Bauart und Oberfläche. Vergleiche die Varianten und finde das passende Schild.",
   "category": "Kennzeichenwissen",
   "publishedAt": "2026-11-16",
   "intro": [
@@ -4263,7 +4263,7 @@ export const blogArticles: BlogArticle[] = [
 {
   "slug": "e-kennzeichen-nachtraeglich",
   "title": "E-Kennzeichen nachträglich beantragen: der Ablauf",
-  "description": "Schon zugelassen, aber noch ohne E? So klärst du Eignung, Behördenunterlagen und die Bestellung neuer Schilder.",
+  "description": "E-Kennzeichen nachträglich beantragen: Eignung und Kombination bei der Zulassungsstelle klären. Jetzt Ablauf und Schilderbestellung ansehen.",
   "category": "Kennzeichen und Zulassung",
   "publishedAt": "2026-11-15",
   "intro": [
