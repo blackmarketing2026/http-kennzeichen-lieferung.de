@@ -3589,7 +3589,7 @@ export const blogArticles: BlogArticle[] = [
 },
 {
   "slug": "carbon-3d-kennzeichen-unterschied",
-  "title": "Carbon-Optik oder 3D-Kennzeichen: Was ist der Unterschied?",
+  "title": "Carbon-Optik oder 3D-Kennzeichen? Die Unterschiede erklärt",
   "description": "Oberfläche und Material sind zwei verschiedene Entscheidungen. So erkennst du, welche Kennzeichenausführung du tatsächlich bestellst.",
   "category": "Kennzeichenwissen",
   "publishedAt": "2026-11-16",
